@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guía · Capacitación Comercial E. Colazo</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,600;1,300&display=swap');
+
+  :root {
+    --negro: #0f0f0f;
+    --verde: #1a6b3a;
+    --verde-claro: #e8f5ee;
+    --naranja: #d4500a;
+    --gris: #5a5a5a;
+    --gris-claro: #f2f2f0;
+    --linea: #d0d0cc;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'IBM Plex Sans', sans-serif;
+    font-weight: 300;
+    background: #faf9f7;
+    color: var(--negro);
+    min-height: 100vh;
+  }
+
+  /* NAV */
+  .nav {
+    background: var(--negro);
+    display: flex;
+    align-items: center;
+    overflow-x: auto;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    scrollbar-width: none;
+  }
+  .nav::-webkit-scrollbar { display: none; }
+
+  .nav-brand {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    color: #888;
+    text-transform: uppercase;
+    padding: 0 20px;
+    white-space: nowrap;
+    border-right: 1px solid #333;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+  }
+
+  .nav-tab {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #666;
+    padding: 0 16px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    white-space: nowrap;
+    border: none;
+    background: none;
+    border-bottom: 2px solid transparent;
+    transition: color 0.15s, border-color 0.15s;
+    flex-shrink: 0;
+  }
+  .nav-tab:hover { color: #ccc; }
+  .nav-tab.active { color: #fff; border-bottom-color: var(--verde); }
+
+  /* PÁGINAS */
+  .pagina { display: none; max-width: 760px; margin: 0 auto; padding: 40px 28px 80px; }
+  .pagina.active { display: block; }
+
+  /* CABECERA */
+  .cabecera { border-left: 3px solid var(--verde); padding-left: 16px; margin-bottom: 36px; }
+  .cabecera .etiqueta { font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--gris); margin-bottom: 6px; }
+  .cabecera h1 { font-size: 22px; font-weight: 600; line-height: 1.2; margin-bottom: 8px; }
+  .cabecera .meta { font-size: 13px; color: var(--gris); font-style: italic; }
+  .cabecera .modulo-badge { display: inline-block; font-family: 'IBM Plex Mono', monospace; font-size: 10px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; background: var(--verde); color: #fff; padding: 3px 10px; border-radius: 2px; margin-bottom: 10px; }
+
+  /* SECCIÓN */
+  .seccion { margin-bottom: 32px; }
+  .seccion-titulo { font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--verde); font-weight: 600; margin-bottom: 12px; padding-bottom: 6px; border-bottom: 1px solid var(--linea); }
+
+  /* CONTEXTO */
+  .contexto p { font-size: 14px; line-height: 1.7; color: #2a2a2a; margin-bottom: 10px; }
+
+  /* GRID */
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .grid-3 { grid-template-columns: repeat(3, 1fr); }
+  .grid-4 { grid-template-columns: repeat(4, 1fr); }
+
+  .card { background: var(--gris-claro); border-radius: 4px; padding: 14px 16px; }
+  .card .label { font-family: 'IBM Plex Mono', monospace; font-size: 9px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gris); margin-bottom: 6px; }
+  .card p { font-size: 13px; line-height: 1.6; color: var(--negro); }
+  .card.alerta { background: #fff3ee; border-left: 2px solid var(--naranja); }
+  .card.alerta .label { color: var(--naranja); }
+  .card.ok { background: var(--verde-claro); border-left: 2px solid var(--verde); }
+  .card.ok .label { color: var(--verde); }
+
+  /* LISTAS */
+  .foco-lista { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .foco-lista li { display: flex; gap: 12px; align-items: flex-start; font-size: 14px; line-height: 1.6; }
+  .foco-lista li::before { content: '→'; font-family: 'IBM Plex Mono', monospace; color: var(--verde); font-weight: 600; flex-shrink: 0; margin-top: 1px; }
+
+  .num-lista { list-style: none; counter-reset: num; display: flex; flex-direction: column; gap: 8px; }
+  .num-lista li { counter-increment: num; display: flex; gap: 12px; align-items: flex-start; font-size: 13px; line-height: 1.6; }
+  .num-lista li::before { content: counter(num); font-family: 'IBM Plex Mono', monospace; font-size: 10px; font-weight: 600; color: #fff; background: var(--verde); width: 20px; height: 20px; border-radius: 2px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 2px; }
+
+  /* STAT */
+  .stat-row { display: flex; gap: 12px; margin-bottom: 12px; flex-wrap: wrap; }
+  .stat { background: var(--negro); color: #fff; padding: 12px 16px; border-radius: 4px; font-family: 'IBM Plex Mono', monospace; text-align: center; flex: 1; min-width: 80px; }
+  .stat .num { font-size: 24px; font-weight: 600; color: #6dbd8a; display: block; }
+  .stat .desc { font-size: 9px; letter-spacing: 0.08em; text-transform: uppercase; color: #888; margin-top: 4px; }
+
+  /* PALABRAS */
+  .palabras-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .palabras-col .col-titulo { font-family: 'IBM Plex Mono', monospace; font-size: 9px; letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 10px; }
+  .palabras-col.prohibidas .col-titulo { color: var(--naranja); }
+  .palabras-col.activadoras .col-titulo { color: var(--verde); }
+  .palabras-col ul { list-style: none; display: flex; flex-direction: column; gap: 6px; }
+  .palabras-col ul li { font-size: 13px; padding: 6px 10px; border-radius: 3px; }
+  .prohibidas ul li { background: #fff3ee; color: var(--naranja); }
+  .activadoras ul li { background: var(--verde-claro); color: var(--verde); font-weight: 600; }
+
+  /* SCRIPT */
+  .script { background: var(--negro); border-radius: 6px; padding: 20px 24px; color: #ccc; }
+  .script .script-titulo { font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 0.15em; text-transform: uppercase; color: #6dbd8a; margin-bottom: 16px; }
+  .script-linea { margin-bottom: 12px; font-size: 13px; line-height: 1.6; }
+  .script-linea .quien { font-family: 'IBM Plex Mono', monospace; font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; display: block; margin-bottom: 3px; }
+  .script-linea .quien.ferrero { color: #6dbd8a; }
+  .script-linea .quien.persona { color: #aaa; }
+  .script-linea .tag { font-family: 'IBM Plex Mono', monospace; font-size: 9px; color: #d4500a; margin-left: 6px; }
+
+  /* PANT MINI */
+  .pant-mini { display: grid; grid-template-columns: repeat(4,1fr); gap: 8px; margin-bottom: 28px; }
+  .pant-mini-item { background: var(--verde-claro); border-top: 3px solid var(--verde); padding: 10px 8px; text-align: center; }
+  .pant-mini-letra { font-family: 'IBM Plex Mono', monospace; font-size: 22px; font-weight: 600; color: var(--verde); display: block; }
+  .pant-mini-desc { font-size: 10px; color: var(--gris); line-height: 1.3; margin-top: 3px; }
+
+  /* FOOTER */
+  .footer { margin-top: 48px; padding-top: 16px; border-top: 1px solid var(--linea); font-family: 'IBM Plex Mono', monospace; font-size: 10px; color: var(--gris); letter-spacing: 0.08em; }
+
+  @media (max-width: 520px) {
+    .pagina { padding: 28px 16px 60px; }
+    .grid, .grid-3 { grid-template-columns: 1fr 1fr; }
+    .grid-4, .pant-mini { grid-template-columns: repeat(2,1fr); }
+    .palabras-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-brand">Venditor · Berger</div>
+  <button class="nav-tab active"   onclick="showTab('inicio')">Inicio</button>
+  <button class="nav-tab" onclick="showTab('m1')">M1 · Persuasión</button>
+  <button class="nav-tab" onclick="showTab('m2')">M2 · Proceso de Venta</button>
+  <button class="nav-tab" onclick="showTab('m3')">M3 · Llamados</button>
+  <button class="nav-tab" onclick="showTab('m4')">M4 · Cierres</button>
+  <button class="nav-tab" onclick="showTab('m5')">M5 · Lenguaje Corporal</button>
+  <button class="nav-tab" onclick="showTab('aguila')">Manual Águila</button>
+  <button class="nav-tab" onclick="showTab('script')">Script NH</button>
+</nav>
+
+<!-- ===== INICIO ===== -->
+<div id="inicio" class="pagina active">
+  <div class="cabecera">
+    <div class="etiqueta">Guía personal · uso interno</div>
+    <h1>Capacitación Comercial<br>E. Colazo — Venditor</h1>
+    <div class="meta">Miércoles 1° de julio · Sala de reuniones · Ferrero Tractores, Trenque Lauquen</div>
+  </div>
+
+  <div class="seccion">
+    <div class="seccion-titulo">Quién es Colazo</div>
+    <div class="contexto">
+      <p>Capacitador y mentor en ventas, fundador de la consultora <strong>Venditor</strong>. Trabaja con dueños de PyMEs y gerentes comerciales. Más de 350 empresas y 5.000 vendedores formados. Su metodología central es el <strong>Método P.A.N.T.</strong></p>
+    </div>
+  </div>
+
+  <div class="seccion">
+    <div class="seccion-titulo">Método P.A.N.T.</div>
+    <div class="pant-mini">
+      <div class="pant-mini-item"><span class="pant-mini-letra">P</span><div class="pant-mini-desc">Prospección activa</div></div>
+      <div class="pant-mini-item"><span class="pant-mini-letra">A</span><div class="pant-mini-desc">Abordaje y primer contacto</div></div>
+      <div class="pant-mini-item"><span class="pant-mini-letra">N</span><div class="pant-mini-desc">Necesidad: detectar y calificar</div></div>
+      <div class="pant-mini-item"><span class="pant-mini-letra">T</span><div class="pant-mini-desc">Técnicas de cierre</div></div>
+    </div>
+  </div>
+
+  <div class="seccion">
+    <div class="seccion-titulo">Diagnóstico del equipo hoy</div>
+    <div class="grid">
+      <div class="card"><div class="label">Perfil actual</div><p>Asesores reactivos. Atienden demanda, no la generan. Funciona cuando el mercado empuja; hoy el mercado no empuja.</p></div>
+      <div class="card alerta"><div class="label">Problema central</div><p>Menor demanda + mayor competencia = los que no prospectan pierden terreno sin darse cuenta.</p></div>
+      <div class="card alerta"><div class="label">Pérdida de oportunidades</div><p>Falta de seguimiento sistemático. Las oportunidades quedan abiertas, sin cierre ni descarte.</p></div>
+      <div class="card"><div class="label">Dispersión de foco</div><p>Muchos frentes simultáneos sin priorización. El asesor siente que hace mucho pero no avanza en lo que importa.</p></div>
+    </div>
+  </div>
+
+  <div class="seccion">
+    <div class="seccion-titulo">Lo que querés llevarte</div>
+    <ul class="foco-lista">
+      <li>Que el equipo entienda la diferencia entre <em>esperar al cliente</em> y <em>salir a buscarlo</em>.</li>
+      <li>Un circuito de seguimiento sistemático que no dependa de la memoria ni del impulso del momento.</li>
+      <li>Pasar de "atender lo que entra" a "trabajar activamente la cartera y el territorio".</li>
+      <li>Ideas para diferenciar a los asesores de la competencia más allá del precio.</li>
+      <li>Aprovechar el CRM que estamos implementando como soporte del proceso comercial completo.</li>
+    </ul>
+  </div>
+  <div class="footer">Grupo Berger · Gerencia Comercial · Uso personal</div>
+</div>
+
+<!-- ===== M1 — PERSUASIÓN ===== -->
+<div id="m1" class="pagina">
+  <div class="cabecera">
+    <div class="modulo-badge">Módulo 1</div>
+    <h1>Persuasión</h1>
+    <div class="meta">Cómo seducir a prospectos o clientes</div>
+  </div>
+
+  <div class="seccion">
+    <div class="seccion-titulo">Los 3 pilares de la venta</div>
+    <div class="grid grid-3">
+      <div class="card ok"><div class="label">Vender es ayudar</div><p>No colocar un producto — resolver un problema del cliente.</p></div>
+      <div class="card ok"><div class="label">Venta es movimiento</div><p>Acción constante. No esperar que llegue el cliente.</p></div>
+      <div class="card ok"><div class="label">Vender es conectar emociones</div><p>La gente ama comprar. Odia que le vendan.</p></div>
+    </div>
+  </div>
+
+  <div class="seccion">
+    <div class="seccion-titulo">3 formas de vender</div>
+    <div class="grid grid-3">
+      <div class="card ok"><div class="label">Convenciendo — 90%</div><p>La forma más frecuente. Argumentos racionales y emocionales que llevan al cliente a decidir.</p></div>
+      <div class="card"><div class="label">Persuadiendo — 5%</div><p>Influir sin presionar. El cliente siente que la decisión fue suya.</p></div>
+      <div class="card alerta"><div class="label">Manipulando — 5%</div><p>Existe pero no es sostenible. Destruye confianza y relación a largo plazo.</p></div>
+    </div>
+  </div>
+
+  <div class="seccion">
+    <div class="seccion-titulo">El camino para persuadir</div>
+    <div class="grid grid-3">
+      <div class="card ok"><div class="label">1. Asociación positiva</div><p>Reciprocidad y simpatía. Generar buena predisposición antes de cualquier propuesta.</p></div>
+      <div class="card ok"><div class="label">2. Reducir la incertidumbre</div><p>Autoridad creíble y prueba social. El cliente necesita sentir que está tomando una decisión segura.</p></div>
+      <div class="card ok"><div class="label">3. Invitarle a decidir</div><p>Escasez y consistencia. Una vez que confía, ayudarle a dar el paso.</p></div>
+    </div>
+  </div>
+
+  <div class="seccion">
+    <div class="seccion-titulo">10 herramientas de persuasión</div>
+    <div class="grid">
+      <div class="card ok"><div class="label" style="color:var(--verde)">1. Generar confianza</div><p>Base de todo. Sin confianza no hay venta posible, sin importar cuánto argumentes.</p></div>
+      <div class="card ok"><div class="label" style="color:var(--verde)">2. Escuchar (80%)</div><p>Escuchar el 80%, hablar el 20%. El cliente que habla te dice exactamente cómo venderle.</p></div>
+      <div class="card"><div class="label">3. Convicción</div><p>Creer en lo que vendés. Si vos no lo creés, el cliente lo siente.</p></div>
+      <div class="card"><div class="label">4. Estado emocional</div><p>En la venta el 90% es motivación. No vendés si no estás con óptima energía.</p></div>
+      <div class="card"><div class="label">5. Evidencia / Testimonio</div><p>Videos de clientes satisfechos. El más poderoso de todos los cierres.</p></div>
+      <div class="card ok"><div class="label" style="color:var(--verde)">6. Regalo (Ley de Reciprocidad)</div><p>Dar primero crea predisposición natural a devolver. Visitás sin vender → después comprás.</p></div>
+      <div class="card"><div class="label">7. Preguntar (20%)</div><p>Preguntas abiertas para que el cliente revele su necesidad real.</p></div>
+      <div class="card"><div class="label">8. Interés mutuo (Empatía)</div><p>Ponerse en el lugar del otro. Entender su negocio antes de hablar del tuyo.</p></div>
+      <div class="card"><div class="label">9. Storytelling</div><p>Contar la historia de un cliente similar que resolvió el mismo problema. Impacta más que la ficha técnica.</p></div>
+      <div class="card ok"><div class="label" style="color:var(--verde)">10. Seguimiento infinito</div><p>Me compra o me bloquea. Hasta que haya respuesta definitiva, el seguimiento no para.</p></div>
+    </div>
+  </div>
+
+  <div class="seccion">
+    <div class="seccion-titulo">Palabras prohibidas y activadoras</div>
+    <div class="palabras-grid">
+      <div class="palabras-col prohibidas">
+        <div class="col-titulo">❌ Palabras prohibidas — reemplazar por INVERSIÓN</div>
+        <ul>
+          <li>Tengo para ofrecerte...</li>
+          <li>El costo de este equipo...</li>
+          <li>El precio de esta sembradora...</li>
+          <li>El valor de este tractor...</li>
+        </ul>
+      </div>
+      <div class="palabras-col activadoras">
+        <div class="col-titulo">✅ Palabras activadoras</div>
+        <ul>
+          <li>Comprobado</li>
+          <li>Garantizado</li>
+          <li>Oportunidad</li>
+          <li>Pocas unidades</li>
+          <li>Oferta / Promoción</li>
+          <li>Exclusivo</li>
+          <li>Bonificación</li>
+          <li>Inversión</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="seccion">
+    <div class="seccion-titulo">Modo actor</div>
+    <div class="contexto">
+      <p>El vendedor profesional entra en "modo actor" antes de cada llamado o visita. Independientemente de cómo se siente, se prepara emocionalmente para transmitir energía, confianza y seguridad. El estado emocional se contagia — si estás bajo, el cliente lo percibe y no compra.</p>
+    </div>
+  </div>
+
+  <div class="footer">Grupo Berger · Gerencia Comercial · Uso personal</div>
+</div>
+
+<!-- ===== M2 — PROCESO DE VENTA ===== -->
+<div id="m2" class="pagina">
+  <div class="cabecera">
+    <div class="modulo-badge">Módulo 2</div>
+    <h1>Proceso de Venta</h1>
+    <div class="meta">La manera en que tengo que vender el producto / servicio</div>
+  </div>
+
+  <div class="seccion">
+    <div class="seccion-titulo">El proceso de venta completo</div>
+    <ul class="num-lista">
+      <li><strong>Prospección</strong> — buscar nuevos clientes activamente todos los días</li>
+      <li><strong>Calificación</strong> — ver si el prospecto tiene necesidad e interés real. ¿Vos decidís esta compra?</li>
+      <li><strong>Presentación</strong> — cómo solucionamos su problema (no qué vendemos)</li>
+      <li><strong>Manejo de objeciones</strong> — por qué compraría con nosotros y no con otro</li>
+      <li><strong>Cierre</strong> — si no cerramos, es por precio o por plazo</li>
+      <li><strong>Post venta</strong> — acompañamos al cliente con su experiencia → pedimos referidos</li>
+    </ul>
+  </div>
+
+  <div class="seccion">
+    <div class="seccion-titulo">Embudo de adquisición y crecimiento</div>
+    <div class="stat-row">
+      <div class="stat"><span class="num">30</span><div class="desc">Contactos</div></div>
+      <div class="stat"><span class="num">17</span><div class="desc">Atienden</div></div>
+      <div class="stat"><span class="num">8</span><div class="desc">"Contame"</div></div>
+      <div class="stat"><span class="num">3</span><div class="desc">Ventas</div></div>
+    </div>
+    <div class="contexto">
+      <p>El número no miente. Si el equipo no hace el volumen de contactos, no hay ventas. No es mala suerte — es falta de prospección. Las etapas del embudo son: Conciencia → Interacción → Valoración → Compra → Post venta → Venta extra → Venta cruzada → Referidos.</p>
+    </div>
+  </div>
+
+  <div class="seccion">
+    <div class="seccion-titulo">Método P.A.C.S. — Vendé en 4 pasos</div>
+    <div class="grid">
+      <div class="card ok"><div class="label" style="color:var(--verde)">1. Prospecto</div><p>Posible cliente frío o lead caliente. El primer paso siempre es tener a quién llamar.</p></div>
+      <div class="card ok"><div class="label" style="color:var(--verde)">2. Autoridad</div><p>Evidencia de videos y referidos. El más conocido le gana al mejor. Mostrar lo que hacemos.</p></div>
+      <div class="card ok"><div class="label" style="color:var(--verde)">3. Cierre</div><p>¿Le interesa sí o no? Buscar una respuesta concreta, no dejar en el aire.</p></div>
+      <div class="card ok"><div class="label" style="color:var(--verde)">4. Seguimiento infinito</div><p>Me compra o me bloquea. Hasta que haya una respuesta definitiva, el seguimiento no para.</p></div>
+    </div>
+  </div>
+
+  <div class="seccion">
+    <div class="seccion-titulo">Autoridad del vendedor — cómo construirla</div>
+    <div class="grid">
+      <div class="card"><div class="label">Foto de perfil profesional</div><p>Nombre, empresa y logo. El cliente tiene que saber quién le habla antes de atender.</p></div>
+      <div class="card"><div class="label">WhatsApp Business</div><p>Catálogo de productos, banner de la empresa, horarios. Perfil completo = más confianza.</p></div>
+      <div class="card ok"><div class="label" style="color:var(--verde)">Videos de testimonios ⭐</div><p>Clientes satisfechos hablando por vos. El más poderoso de todos los cierres.</p></div>
+      <div class="card ok"><div class="label" style="color:var(--verde)">Evidencia de entregas ⭐</div><p>Fotos y videos en el campo, con el cliente, con el producto funcionando.</p></div>
+      <div class="card"><div class="label">Redes sociales activas</div><p>Si no mostrás lo que hacés, no existís. El más conocido le gana al mejor.</p></div>
+      <div class="card"><div class="label">Referencias de clientes</div><p>Pasar el contacto de clientes para que hablen por vos. Más poderoso que hablar de uno mismo.</p></div>
+    </div>
+  </div>
+
+  <div class="seccion">
+    <div class="seccion-titulo">5 errores comunes en el proceso</div>
+    <div class="grid">
+      <div class="card alerta"><div class="label">Error 1</div><p>Lo contacta después de 1 semana. La venta ya se enfrió.</p></div>
+      <div class="card alerta"><div class="label">Error 2</div><p>No llama por teléfono. Solo WhatsApp. No califica, no conecta, no cierra.</p></div>
+      <div class="card alerta"><div class="label">Error 3</div><p>No tiene foto de perfil profesional. Genera desconfianza antes de empezar.</p></div>
+      <div class="card alerta"><div class="label">Error 4</div><p>Dice "podría estar interesado" — lenguaje débil y sin compromiso.</p></div>
+      <div class="card alerta"><div class="label">Error 5</div><p>Pregunta "¿en qué horario puedo llamarlo?" en vez de simplemente llamar.</p></div>
+    </div>
+  </div>
+
+  <div class="footer">Grupo Berger · Gerencia Comercial · Uso personal</div>
+</div>
+
+<!-- ===== M3 — LLAMADOS ===== -->
+<div id="m3" class="pagina">
+  <div class="cabecera">
+    <div class="modulo-badge">Módulo 3</div>
+    <h1>Llamados</h1>
+    <div class="meta">La fórmula secreta para hablar con las personas sin que te corten</div>
+  </div>
+
+  <div class="seccion">
+    <div class="seccion-titulo">Por qué llamar en lugar de solo escribir</div>
+    <div class="grid">
+      <div class="card ok"><div class="label" style="color:var(--verde)">Mayor confianza</div><p>La voz transmite lo que el texto no puede. La confianza se construye en la conversación.</p></div>
+      <div class="card ok"><div class="label" style="color:var(--verde)">Tiempo real</div><p>Detectás objeciones, dudas y señales de compra en el momento. Por escrito se pierde todo.</p></div>
+      <div class="card ok"><div class="label" style="color:var(--verde)">Mayor empatía</div><p>Podés ponerte en el lugar del otro y adaptar el discurso en tiempo real.</p></div>
+      <div class="card ok"><div class="label" style="color:var(--verde)">Identificar necesidades más rápido</div><p>Una llamada de 5 minutos vale más que 20 mensajes de WhatsApp.</p></div>
+    </div>
+  </div>
+
+  <div class="seccion">
+    <div class="seccion-titulo">Miedos al llamar — y cómo superarlos</div>
+    <div class="grid grid-3">
+      <div class="card alerta"><div class="label">Miedo a que te corten</div><p>Si te cortan, no perdiste nada. Si no llamás, sí perdiste. La preparación reduce el rechazo.</p></div>
+      <div class="card alerta"><div class="label">Miedo a que digan NO</div><p>El NO te libera. Un NO rápido vale más que un "lo pienso" que nunca llega a ningún lado.</p></div>
+      <div class="card alerta"><div class="label">Miedo a molestar</div><p>Si tenés algo que puede ayudar al cliente, no lo llamás para molestar — lo llamás para ayudar.</p></div>
+    </div>
+  </div>
+
+  <div class="seccion">
+    <div class="seccion-titulo">Preparación — máximo rendimiento antes de llamar</div>
+    <div class="contexto">
+      <p>En la venta el <strong>90% es motivación</strong> y el 10% método. Antes de llamar: respiración profunda, postura corporal correcta, sonreír, confianza en el producto. No se puede pretender hacer una llamada estando bajoneado — la voz delata el estado emocional.</p>
+    </div>
+  </div>
+
+  <div class="seccion">
+    <div class="seccion-titulo">8 pasos para ser efectivo en el llamado</div>
+    <ul class="num-lista">
+      <li>Lugar cómodo y en silencio</li>
+      <li>Averiguación previa — ¿quién es el prospecto?</li>
+      <li>Preparación — anoto todo lo que voy a decir</li>
+      <li>Saludo inicial por el nombre</li>
+      <li>Presentación — quién soy y de dónde llamo</li>
+      <li>Permiso para hablar — <em>"¿Tiene un minuto?"</em></li>
+      <li>Desarrollo — motivo del llamado + escucha activa</li>
+      <li>Despedida con próximo paso definido</li>
+    </ul>
+  </div>
+
+  <div class="seccion">
+    <div class="seccion-titulo">Tips 1 — durante el llamado</div>
+    <div class="grid">
+      <div class="card ok"><div class="label" style="color:var(--verde)">Hacer silencio</div><p>Para que la persona piense. El silencio es una herramienta, no un problema.</p></div>
+      <div class="card ok"><div class="label" style="color:var(--verde)">Hablar despacio</div><p>Para que la persona analice. La velocidad al hablar transmite nerviosismo.</p></div>
+      <div class="card ok"><div class="label" style="color:var(--verde)">Hacer preguntas</div><p>Para sacar datos. Quién pregunta, controla la conversación.</p></div>
+      <div class="card ok"><div class="label" style="color:var(--verde)">Escuchar</div><p>Para que la persona cuente. El cliente te dice exactamente cómo venderle.</p></div>
+    </div>
+  </div>
+
+  <div class="seccion">
+    <div class="seccion-titulo">Tips 2 — reglas de oro</div>
+    <div class="grid">
+      <div class="card"><div class="label">Pedí permiso</div><p>Siempre preguntar si tiene un momento antes de desarrollar el llamado.</p></div>
+      <div class="card"><div class="label">Estudiá al prospecto</div><p>Saber quién es, qué compró, cuándo, en qué zona está. Nunca llamar improvisado.</p></div>
+      <div class="card alerta"><div class="label">No contradigas emociones</div><p>Si el cliente está enojado o preocupado, primero validar. Nunca contradecir en el momento de la emoción.</p></div>
+      <div class="card alerta"><div class="label">No te extiendas</div><p>Llamado corto, concreto y con un objetivo claro. El que habla demasiado, pierde.</p></div>
+      <div class="card"><div class="label">Habla natural</div><p>Ve al grano. Sin rodeos ni frases armadas. El cliente percibe cuando estás leyendo un guión.</p></div>
+      <div class="card"><div class="label">Agendá todo</div><p>Registrar todo lo que dice el cliente. Lo que no se registra, se pierde.</p></div>
+    </div>
+  </div>
+
+  <div class="footer">Grupo Berger · Gerencia Comercial · Uso personal</div>
+</div>
+
+<!-- ===== M4 — CIERRES ===== -->
+<div id="m4" class="pagina">
+  <div class="cabecera">
+    <div class="modulo-badge">Módulo 4</div>
+    <h1>Cierres de Ventas Exitosos</h1>
+    <div class="meta">Convertir oportunidades en resultados</div>
+  </div>
+
+  <div class="seccion">
+    <div class="seccion-titulo">La regla de las 24/48 horas</div>
+    <div class="grid">
+      <div class="card alerta"><div class="label">Lo que dice el cliente</div><p><em>"Lo pienso." "Después te aviso." "Déjamelo ver."</em> No es un no. Es una venta caliente que empieza a enfriarse.</p></div>
+      <div class="card alerta"><div class="label">Lo que hace el asesor</div><p>Desaparece. Espera. Interpreta el silencio como respeto. El cliente lo interpreta como desinterés.</p></div>
+      <div class="card"><div class="label">Por qué se enfría</div><p>El productor tiene mil cosas en la cabeza. Una oportunidad sin seguimiento queda enterrada. No decide en contra — simplemente deja de decidir.</p></div>
+      <div class="card ok"><div class="label" style="color:var(--verde)">La regla ⏰</div><p>Venta caliente = seguimiento dentro de las primeras 24 a 48 horas. No para insistir. Para liderar. El que conduce, cierra.</p></div>
+    </div>
+  </div>
+
+  <div class="seccion">
+    <div class="seccion-titulo">Probabilidad de cierre — los números</div>
+    <div class="grid">
+      <div class="card alerta">
+        <div class="label">La mayoría abandona</div>
+        <p>48% se detiene en el 1er intento · 25% en el 2do · 11% en el 3er · 5% en el 4to · Solo el 1% no se detiene nunca.</p>
+      </div>
+      <div class="card ok">
+        <div class="label" style="color:var(--verde)">Donde está la venta</div>
+        <p>2% cierra en el 1er intento · 3% en el 2do · 5% en el 3er · 10% en el 4to · <strong>80% entre el 5to y 12do intento.</strong></p>
+      </div>
+    </div>
+    <div class="contexto" style="margin-top:12px"><p><strong>El que abandona pierde.</strong> El seguimiento no es molestar — es profesionalismo.</p></div>
+  </div>
+
+  <div class="seccion">
+    <div class="seccion-titulo">Los 8 cierres de ventas exitosos</div>
+    <div class="grid">
+      <div class="card ok"><div class="label" style="color:var(--verde)">1. Doble alternativa</div><p>No preguntás si compra, preguntás cómo. <em>"¿Lo financiamos a 6 o a 12 cuotas?" "¿Lo retirás o te lo mandamos al campo?"</em> Ambas implican que ya decidió.</p></div>
+      <div class="card ok"><div class="label" style="color:var(--verde)">2. Por equivocación</div><p>Asumís que ya tomó una decisión y la "corregís". Si el cliente te corrige, ya está cerrando.</p></div>
+      <div class="card ok"><div class="label" style="color:var(--verde)">3. Por compromiso</div><p>Pequeños sí durante la conversación. Cuando el cliente fue diciendo que sí a todo, el cierre ya está hecho.</p></div>
+      <div class="card ok"><div class="label" style="color:var(--verde)">4. Máxima calidad</div><p>Posicionás el producto en el extremo superior. <em>"Esto es lo mejor que hay para tu operación."</em> El precio deja de ser el foco.</p></div>
+      <div class="card ok"><div class="label" style="color:var(--verde)">5. Cambio de precios</div><p>Urgencia real con fecha concreta. <em>"Este precio es hasta el viernes."</em> Tiene que ser verdad — si no, destruye confianza.</p></div>
+      <div class="card ok"><div class="label" style="color:var(--verde)">6. Benjamín Franklin</div><p>Hacer una lista de pros y contras juntos. Cuando los pros superan ampliamente los contras, el cliente se convence solo.</p></div>
+      <div class="card ok"><div class="label" style="color:var(--verde)">7. Escasez</div><p><em>"Tengo una unidad, la siguiente entra en 60 días."</em> Lo que es limitado se desea más. Siempre con datos reales.</p></div>
+      <div class="card ok"><div class="label" style="color:var(--verde)">8. Técnica del NO</div><p><em>"Pedro, confirmame que NO estás interesado para dar paso a otro cliente."</em> Obliga a tomar una postura. El silencio termina.</p></div>
+    </div>
+  </div>
+
+  <div class="seccion">
+    <div class="seccion-titulo">El silencio en el cierre</div>
+    <div class="contexto">
+      <p>Después de hacer la propuesta final, <strong>te callás</strong>. El primero que habla, pierde. El asesor miedoso llena ese silencio bajando el precio. Aprendé a aguantar la incomodidad del silencio — es la herramienta más poderosa del cierre.</p>
+    </div>
+  </div>
+
+  <div class="seccion">
+    <div class="seccion-titulo">5 tipos de vendedores</div>
+    <div class="grid">
+      <div class="card"><div class="label">Lobo solitario</div><p>Opera solo. Resultados irregulares. Difícil de gestionar.</p></div>
+      <div class="card"><div class="label">Vendedor esforzado</div><p>Llama más, visita más. Confiable pero no diferencial.</p></div>
+      <div class="card"><div class="label">Solucionador</div><p>Excelente respondiendo problemas, pero espera que aparezcan.</p></div>
+      <div class="card alerta"><div class="label">Forjador de relaciones ⚠️ — Perfil dominante del equipo</div><p>Muy buena onda pero le cuesta cerrar porque no quiere incomodar.</p></div>
+      <div class="card ok"><div class="label" style="color:var(--verde)">Vendedor desafiante 🦅 — El que más vende</div><p>Educa al cliente, no le teme a la tensión constructiva, conduce el proceso hasta el cierre.</p></div>
+    </div>
+  </div>
+
+  <div class="footer">Grupo Berger · Gerencia Comercial · Uso personal</div>
+</div>
+
+<!-- ===== M5 — LENGUAJE CORPORAL ===== -->
+<div id="m5" class="pagina">
+  <div class="cabecera">
+    <div class="modulo-badge">Módulo 5</div>
+    <h1>Lenguaje Corporal</h1>
+    <div class="meta">La comunicación invisible — descubrí cómo piensan los demás</div>
+  </div>
+
+  <div class="seccion">
+    <div class="seccion-titulo">¿Qué influencia más a tu cerebro?</div>
+    <div class="stat-row">
+      <div class="stat"><span class="num">80%</span><div class="desc">Lenguaje corporal</div></div>
+      <div class="stat"><span class="num">10%</span><div class="desc">Entonación verbal</div></div>
+      <div class="stat"><span class="num">10%</span><div class="desc">Lenguaje verbal</div></div>
+    </div>
+    <div class="contexto" style="margin-top:12px">
+      <p>Lo que decís importa mucho menos que cómo lo decís y cómo te movés. La primera impresión fragua entre <strong>2 y 4 minutos</strong> en el encuentro cara a cara, y en <strong>escasos segundos</strong> por teléfono.</p>
+    </div>
+  </div>
+
+  <div class="seccion">
+    <div class="seccion-titulo">Lo que SÍ tenemos que hacer</div>
+    <div class="grid grid-3">
+      <div class="card ok"><div class="label" style="color:var(--verde)">Contacto visual</div><p>Mirá a los ojos. Sin contacto visual no hay conexión ni confianza.</p></div>
+      <div class="card ok"><div class="label" style="color:var(--verde)">Tranquilidad en gestos</div><p>Gestos lentos y seguros transmiten control y confianza.</p></div>
+      <div class="card ok"><div class="label" style="color:var(--verde)">Cabeza erguida</div><p>Postura que proyecta seguridad y autoridad.</p></div>
+      <div class="card ok"><div class="label" style="color:var(--verde)">Espalda derecha</div><p>Torso recto al sentarse o de pie. Nunca hacerse ovillo.</p></div>
+      <div class="card ok"><div class="label" style="color:var(--verde)">Expresión amigable</div><p>Sonrisa genuina que muestre los dientes → transmite confianza.</p></div>
+    </div>
+  </div>
+
+  <div class="seccion">
+    <div class="seccion-titulo">Lo que NO tenemos que hacer</div>
+    <div class="grid grid-3">
+      <div class="card alerta"><div class="label">Falta de contacto visual</div><p>Proyecta inseguridad o deshonestidad. El cliente desconfía automáticamente.</p></div>
+      <div class="card alerta"><div class="label">Gestos nerviosos</div><p>Tocar el pelo, mover los pies, tamborilear los dedos — señales de ansiedad.</p></div>
+      <div class="card alerta"><div class="label">Mirar al suelo</div><p>Sumisión o falta de convicción. Nunca durante una negociación.</p></div>
+      <div class="card alerta"><div class="label">Levantar el mentón</div><p>Transmite soberbia o distancia. No ayuda a generar empatía.</p></div>
+      <div class="card alerta"><div class="label">Hacerse ovillo en la silla</div><p>Proyecta inseguridad y bajo estado de ánimo.</p></div>
+    </div>
+  </div>
+
+  <div class="seccion">
+    <div class="seccion-titulo">Señales clave del cliente</div>
+    <div class="grid">
+      <div class="card alerta"><div class="label">Brazos cruzados</div><p>No estoy de acuerdo. Postura defensiva. Hay algo que no convenció — preguntar antes de seguir argumentando.</p></div>
+      <div class="card"><div class="label">Palmas hacia arriba</div><p>Honestidad y apertura. El cliente está receptivo y dispuesto a escuchar.</p></div>
+      <div class="card"><div class="label">Palmas hacia abajo</div><p>Autoridad. Puede indicar que quiere controlar la conversación.</p></div>
+      <div class="card"><div class="label">Dedos entrelazados</div><p>Posición desafiante. Puede indicar resistencia o que está evaluando con cuidado.</p></div>
+      <div class="card ok"><div class="label" style="color:var(--verde)">Manos en ojiva hacia arriba</div><p>Confianza y seguridad. Señal positiva en el proceso de venta.</p></div>
+      <div class="card ok"><div class="label" style="color:var(--verde)">Pulgares afuera</div><p>Autoconfianza y dominio. Buena señal — el cliente se siente cómodo.</p></div>
+    </div>
+  </div>
+
+  <div class="seccion">
+    <div class="seccion-titulo">Dar la mano — qué transmite cada apretón</div>
+    <div class="grid">
+      <div class="card ok"><div class="label" style="color:var(--verde)">Palma vertical</div><p>Confianza y honestidad. El apretón ideal para una primera reunión.</p></div>
+      <div class="card"><div class="label">Palma hacia abajo</div><p>Dominio. Transmite que querés tener el control de la situación.</p></div>
+      <div class="card"><div class="label">Palma hacia arriba</div><p>Hacerle sentir que tiene el control. Útil en negociaciones donde querés que el cliente se relaje.</p></div>
+      <div class="card alerta"><div class="label">Apretón flojo</div><p>Debilidad e inhibición. Genera desconfianza inmediata.</p></div>
+      <div class="card alerta"><div class="label">Apretón muy fuerte</div><p>Rudeza y agresividad. Incomoda y genera rechazo.</p></div>
+      <div class="card ok"><div class="label" style="color:var(--verde)">Mano y antebrazo</div><p>Respeto y simpatía. Transmite cercanía sin invadir el espacio.</p></div>
+    </div>
+  </div>
+
+  <div class="seccion">
+    <div class="seccion-titulo">Para qué sirve el lenguaje corporal</div>
+    <div class="grid">
+      <div class="card ok"><div class="label" style="color:var(--verde)">Mostrar seguridad</div><p>El cliente compra al que transmite certeza. La postura comunica antes de que abras la boca.</p></div>
+      <div class="card ok"><div class="label" style="color:var(--verde)">Dar confianza</div><p>El productor agropecuario compra a quien le genera confianza — no al que tiene el mejor argumento.</p></div>
+      <div class="card ok"><div class="label" style="color:var(--verde)">Alejarnos del miedo</div><p>Una postura correcta eleva el estado emocional. El cuerpo influye en la mente, no solo al revés.</p></div>
+      <div class="card ok"><div class="label" style="color:var(--verde)">Comunicar mejor</div><p>El 80% de la comunicación es no verbal. Dominarlo es una ventaja enorme sobre la competencia.</p></div>
+    </div>
+  </div>
+
+  <div class="footer">Grupo Berger · Gerencia Comercial · Uso personal</div>
+</div>
+
+<!-- ===== MANUAL ÁGUILA ===== -->
+<div id="aguila" class="pagina">
+  <div class="cabecera">
+    <div class="modulo-badge">Manual</div>
+    <h1>El Vendedor Águila</h1>
+    <div class="meta">35 acciones de los vendedores que se quedan con la mayor parte de la torta</div>
+  </div>
+
+  <div class="seccion">
+    <div class="seccion-titulo">Para ser Águila necesito</div>
+    <div class="grid grid-3">
+      <div class="card ok"><div class="label">Ambición</div><p>Meta y objetivo claro y alcanzable. Sin objetivo definido, no hay dirección.</p></div>
+      <div class="card ok"><div class="label">Acción</div><p>Ciertos números de acciones = ciertos números de ventas. Hay que hacer muchas acciones todos los días.</p></div>
+      <div class="card ok"><div class="label">Actitud</div><p>Siempre positivos. Vendemos emociones — cuando estamos mal, no nos compran.</p></div>
+    </div>
+  </div>
+
+  <div class="seccion">
+    <div class="seccion-titulo">WhatsApp Business — configuración profesional</div>
+    <div class="grid">
+      <div class="card ok"><div class="label" style="color:var(--verde)">Foto de perfil</div><p>De cara y de frente, expresión amigable. Con nombre, cargo y logo de la empresa.</p></div>
+      <div class="card ok"><div class="label" style="color:var(--verde)">Banner</div><p>Foto de la empresa desde afuera o logo. Que transmita magnitud y profesionalismo.</p></div>
+      <div class="card ok"><div class="label" style="color:var(--verde)">Catálogo</div><p>Productos o servicios cargados con fotos, descripción y precio.</p></div>
+      <div class="card ok"><div class="label" style="color:var(--verde)">Estados</div><p>3 a 5 por día, entre las 7 y 8am. Solo contenido comercial. Video mata foto.</p></div>
+    </div>
+  </div>
+
+  <div class="seccion">
+    <div class="seccion-titulo">Estados de WhatsApp — cómo hacerlos bien</div>
+    <div class="grid">
+      <div class="card ok"><div class="label" style="color:var(--verde)">Contenido que funciona</div><p>Entrega de productos · Videos de testimonios del cliente · Producto funcionando en el campo · Promo de la semana.</p></div>
+      <div class="card ok"><div class="label" style="color:var(--verde)">Descripción correcta</div><p>Felicitaciones [Nombre] #Empresa #Localidad #Producto. Siempre minúsculas. Nunca "Gracias por la compra".</p></div>
+      <div class="card alerta"><div class="label">Lo que NO poner</div><p>Foto del asado · foto de la mascota · imagen del partido · cualquier cosa que no ayude a vender.</p></div>
+      <div class="card"><div class="label">Objetivo del estado</div><p>Que el cliente nos agregue a sus contactos para ver nuestros estados. Quien no nos ve, no nos recuerda.</p></div>
+    </div>
+  </div>
+
+  <div class="seccion">
+    <div class="seccion-titulo">Acciones clave de prospección</div>
+    <div class="grid">
+      <div class="card"><div class="label">Prospectar 24x7</div><p>Todos los días buscar nuevos clientes. Si no crecemos, estamos muriendo. 5 contactos/día = 100/mes = 2 a 4 ventas.</p></div>
+      <div class="card"><div class="label">Clientes huérfanos</div><p>Recuperar clientes que dejaron de comprar. Llamada (no WhatsApp) con un motivo concreto — nunca para vender de entrada.</p></div>
+      <div class="card ok"><div class="label" style="color:var(--verde)">Pedir referidos ⭐</div><p>Llamar para ver cómo le va. Ahí aparece la oportunidad de pedir referidos y contar novedades.</p></div>
+      <div class="card ok"><div class="label" style="color:var(--verde)">Dar referencias ⭐</div><p>Pasar el contacto de clientes satisfechos para que hablen por vos. Más poderoso que hablar de uno mismo.</p></div>
+      <div class="card"><div class="label">Visitar cara a cara</div><p>Nada más poderoso que la visita presencial. Siempre con un motivo previo — no de venta.</p></div>
+      <div class="card"><div class="label">Ir a eventos</div><p>Ferias, expos, partidos, reuniones sociales. Siempre prospectar. El objetivo es incrementar contactos.</p></div>
+      <div class="card"><div class="label">Dateros</div><p>Personas que te pasan datos a cambio de una comisión. Repartir un poco de la torta para generar más torta.</p></div>
+      <div class="card"><div class="label">Alianzas estratégicas</div><p>Intercambiar datos con vendedores complementarios. Yo te doy, vos me das.</p></div>
+    </div>
+  </div>
+
+  <div class="seccion">
+    <div class="seccion-titulo">Seguimiento — dos tipos</div>
+    <div class="grid">
+      <div class="card ok"><div class="label" style="color:var(--verde)">Seguimiento a clientes actuales</div><p>Para pedir referidos, detectar nuevas necesidades y fidelizar. El llamado no es a vender — es a charlar.</p></div>
+      <div class="card ok"><div class="label" style="color:var(--verde)">Seguimiento a prospectos que no compraron</div><p>Mandar evidencia de lo que vamos generando. He llegado a cerrar con prospectos después de 1 año.</p></div>
+    </div>
+  </div>
+
+  <div class="seccion">
+    <div class="seccion-titulo">Mentalidad Águila</div>
+    <div class="grid">
+      <div class="card ok"><div class="label" style="color:var(--verde)">Modo aprendizaje</div><p>Todos los días aprendiendo de herramientas y técnicas de ventas. Podcast El Venditor en Spotify. Videos de ventas en YouTube.</p></div>
+      <div class="card ok"><div class="label" style="color:var(--verde)">Tener mentores</div><p>Siempre tener un referente para seguir aprendiendo. Grant Cardone, Robin Sharma, Alex Dey, John Maxwell.</p></div>
+      <div class="card ok"><div class="label" style="color:var(--verde)">Ser profesional</div><p>Disciplina, esfuerzo, voluntad, honestidad. La venta no es un trabajo — es una vocación.</p></div>
+      <div class="card ok"><div class="label" style="color:var(--verde)">Mentalidad ganadora</div><p>Lo que creés, lo creás. Si pensás que vas a vender, tenés razón. Si pensás que no, también.</p></div>
+    </div>
+  </div>
+
+  <div class="footer">Grupo Berger · Gerencia Comercial · Uso personal</div>
+</div>
+
+<!-- ===== SCRIPT NH ===== -->
+<div id="script" class="pagina">
+  <div class="cabecera">
+    <div class="modulo-badge">Script</div>
+    <h1>Llamado Post Venta y Venta</h1>
+    <div class="meta">Script oficial Ferrero New Holland — Trenque Lauquen</div>
+  </div>
+
+  <div class="seccion">
+    <div class="seccion-titulo">Antes de llamar — preparación</div>
+    <div class="grid grid-3">
+      <div class="card ok"><div class="label" style="color:var(--verde)">Estado emocional</div><p>En la venta el 90% es motivación. Respiración profunda, postura correcta, sonreír antes de marcar.</p></div>
+      <div class="card ok"><div class="label" style="color:var(--verde)">Máximo rendimiento</div><p>Hablar con serenidad y como si ya conociéramos a la otra persona. Lo cortés no quita lo valiente.</p></div>
+      <div class="card ok"><div class="label" style="color:var(--verde)">La base</div><p>Estoy para asesorarte, no para venderte nada. Esa mentalidad tiene que estar antes de cada llamado.</p></div>
+    </div>
+  </div>
+
+  <div class="seccion">
+    <div class="seccion-titulo">Script — Clientes huérfanos / Post venta</div>
+    <div class="script">
+      <div class="script-titulo">Script de llamado a clientes / post venta — Ferrero NH</div>
+
+      <div class="script-linea">
+        <span class="quien persona">Persona</span>
+        Hola, buen día.
+      </div>
+      <div class="script-linea">
+        <span class="quien ferrero">Ferrero <span class="tag">SALUDO</span></span>
+        ¡Hola buenos días [Nombre]! ¿Cómo le va? <em>(SILENCIO)</em>
+      </div>
+      <div class="script-linea">
+        <span class="quien persona">Persona</span>
+        Buen día, ¿quién habla? ¿En qué te puedo ayudar?
+      </div>
+      <div class="script-linea">
+        <span class="quien ferrero">Ferrero <span class="tag">PRESENTACIÓN</span></span>
+        [Nombre], soy [mi nombre], del concesionario Ferrero New Holland, acá en Trenque Lauquen. <em>(SILENCIO)</em>
+      </div>
+      <div class="script-linea">
+        <span class="quien persona">Persona</span>
+        Ah sí, decime.
+      </div>
+      <div class="script-linea">
+        <span class="quien ferrero">Ferrero <span class="tag">PERMISO</span></span>
+        Ok, ¿tiene un minuto para hablar?
+      </div>
+      <div class="script-linea">
+        <span class="quien persona">Persona</span>
+        Sí, decime en qué te puedo ayudar.
+      </div>
+      <div class="script-linea">
+        <span class="quien ferrero">Ferrero <span class="tag">MOTIVO DEL LLAMADO</span></span>
+        Mirá [Nombre], el motivo del llamado es porque estamos haciendo un relevamiento desde fábrica y queríamos conocer cómo había sido la experiencia con la compra con nosotros. ¿Te puedo hacer unas preguntitas? <em>(SILENCIO)</em>
+      </div>
+      <div class="script-linea">
+        <span class="quien ferrero">Ferrero <span class="tag">PREGUNTAS — No meterse. Dejarlo hablar.</span></span>
+        1. ¿Cómo fue la experiencia con el concesionario?<br>
+        2. ¿Qué te pareció el producto?<br>
+        3. ¿Tenés alguna sugerencia para hacernos?
+      </div>
+      <div class="script-linea">
+        <span class="quien ferrero">Ferrero <span class="tag">APERTURA COMERCIAL</span></span>
+        Usted sabe [Nombre] que además queríamos aprovechar para contarle que disponemos de [2 cupos especiales con descuento y bonificación para tractores / promoción exclusiva esta semana para clientes en...] <em>(SILENCIO)</em>
+      </div>
+    </div>
+  </div>
+
+  <div class="seccion">
+    <div class="seccion-titulo">Claves del script</div>
+    <div class="grid">
+      <div class="card ok"><div class="label" style="color:var(--verde)">El motivo nunca es vender</div><p>El motivo del contacto siempre es contacto. Si está interesado, coordinamos la visita o avanzamos con la venta.</p></div>
+      <div class="card ok"><div class="label" style="color:var(--verde)">Silencio estratégico</div><p>Después de cada pregunta y de la apertura comercial, callarse. Dejar que la persona procese y responda.</p></div>
+      <div class="card"><div class="label">Pedir permiso</div><p>Siempre preguntar si tiene un minuto antes de desarrollar el llamado. Genera respeto y baja la guardia.</p></div>
+      <div class="card"><div class="label">Escucha activa</div><p>No interrumpir. No meterse mientras habla. La persona te dice exactamente dónde está la oportunidad.</p></div>
+    </div>
+  </div>
+
+  <div class="footer">Grupo Berger · Gerencia Comercial · Uso personal</div>
+</div>
+
+<script>
+function showTab(id) {
+  document.querySelectorAll('.pagina').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  event.currentTarget.classList.add('active');
+  window.scrollTo(0, 0);
+}
+</script>
+</body>
+</html>
